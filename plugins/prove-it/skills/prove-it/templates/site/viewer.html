@@ -212,6 +212,8 @@ code {
   color: var(--text);
   font-size: 0.88rem;
   padding-left: 0;
+}
+.overview tr.row-hypothesis td.hypo .hypo-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -262,7 +264,6 @@ code {
   .overview td.col-duration { display: none; }
   .overview th.col-duration { display: none; }
   .overview td.col-action { width: auto; }
-  .overview tr.row-hypothesis td.hypo { padding-left: 2.2rem; }
 }
 
 /* ── Copy link — small icon-only button ─────────────────────────────── */
@@ -671,7 +672,8 @@ footer {
     if (nonPass && hypothesis) {
       html += '<tr class="row-hypothesis">';
       html += '<td class="spacer"></td>';
-      html += '<td class="hypo" colspan="3"><span class="hypo-label status-' + sCls + '">Hypothesis</span>' + hypothesis + '</td>';
+      html += '<td class="spacer"></td>';
+      html += '<td class="hypo" colspan="2"><div class="hypo-text"><span class="hypo-label status-' + sCls + '">Hypothesis</span>' + hypothesis + '</div></td>';
       html += '</tr>';
     }
     return html;
