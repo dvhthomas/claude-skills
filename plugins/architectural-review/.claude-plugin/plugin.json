@@ -1,0 +1,12 @@
+{
+  "name": "architectural-review",
+  "version": "0.1.0",
+  "description": "Evidence-grounded architectural review of a codebase.",
+  "author": {
+    "name": "dvhthomas",
+    "url": "https://github.com/dvhthomas"
+  },
+  "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/architectural-review",
+  "repository": "https://github.com/dvhthomas/claude-skills",
+  "license": "MIT"
+}

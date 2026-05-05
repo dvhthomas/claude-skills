@@ -1,0 +1,67 @@
+{
+  "run_id": "2026-05-02-1432",
+  "app": {
+    "name": "acme-app",
+    "version": "0.4.1",
+    "url_or_command": "http://localhost:3000"
+  },
+  "environment": {
+    "os": "macOS 15.4",
+    "browser": "Chromium 130 (Playwright)"
+  },
+  "scenarios": [
+    {
+      "slug": "signup-happy-path",
+      "title": "New user signs up and lands on dashboard",
+      "narrative": "Brand new user fills the signup form, confirms via the test inbox, lands on an empty dashboard.",
+      "status": "pass",
+      "expected": "After confirming the email, the user lands on an empty dashboard with a 'Create your first project' CTA.",
+      "observed": "Matches expected.",
+      "duration_seconds": 47,
+      "video": "assets/signup-happy-path/video.webm",
+      "screenshots": [
+        { "file": "assets/signup-happy-path/01-landing.png", "caption": "Landing page" },
+        { "file": "assets/signup-happy-path/02-form.png", "caption": "Signup form filled" },
+        { "file": "assets/signup-happy-path/03-confirmation.png", "caption": "Confirmation email in MailHog" },
+        { "file": "assets/signup-happy-path/04-dashboard.png", "caption": "Empty dashboard after first login" }
+      ],
+      "notes": "Mistyped the email once, corrected it. No real email sent — used MailHog test inbox at :8025."
+    },
+    {
+      "slug": "create-first-project",
+      "title": "User creates their first project",
+      "narrative": "From the empty dashboard, user opens the New Project modal, names it, picks a template, and lands inside the project view.",
+      "status": "needs-attention",
+      "expected": "After clicking 'Create', the modal closes immediately and the project view loads.",
+      "observed": "The success toast appeared but the modal stayed on screen for ~600ms before closing. I hovered the cursor as if confused while waiting.",
+      "hypothesis": "Modal close-on-success isn't tied to the same event as the toast — likely a stale setTimeout or a missing dispatch in the New Project modal's submit handler. Look at the modal's onSubmit path.",
+      "duration_seconds": 38,
+      "video": "assets/create-first-project/video.webm",
+      "screenshots": [
+        { "file": "assets/create-first-project/01-empty-state.png", "caption": "Dashboard empty state" },
+        { "file": "assets/create-first-project/02-modal.png", "caption": "New Project modal" },
+        { "file": "assets/create-first-project/03-modal-lingering.png", "caption": "Modal still visible ~600ms after submit" },
+        { "file": "assets/create-first-project/04-project-view.png", "caption": "Project view finally loads" }
+      ],
+      "notes": ""
+    },
+    {
+      "slug": "invite-collaborator",
+      "title": "User invites a collaborator by email",
+      "narrative": "From inside a project, user opens Share, enters a teammate email, sets role to Editor, and sends the invite.",
+      "status": "fail",
+      "expected": "After clicking 'Send invite', a toast confirms the invite was sent and the teammate appears in the Members list as 'Pending'.",
+      "observed": "Clicking Send did nothing visible — no toast, no list update, no modal close. I clicked again, still nothing. No on-screen error.",
+      "hypothesis": "Invite POST is failing silently with no user-visible error. DevTools showed POST /api/invite returned 500. Two issues: the backend handler is broken AND the frontend swallows the error instead of surfacing a toast for 5xx responses.",
+      "duration_seconds": 52,
+      "video": "assets/invite-collaborator/video.webm",
+      "screenshots": [
+        { "file": "assets/invite-collaborator/01-share-modal.png", "caption": "Share modal opened" },
+        { "file": "assets/invite-collaborator/02-form-filled.png", "caption": "Email + Editor role filled" },
+        { "file": "assets/invite-collaborator/03-after-click.png", "caption": "After clicking Send — nothing changes" },
+        { "file": "assets/invite-collaborator/04-network-500.png", "caption": "DevTools showing POST /api/invite returned 500" }
+      ],
+      "notes": "Backend tests pass but the user-facing flow is broken."
+    }
+  ]
+}
