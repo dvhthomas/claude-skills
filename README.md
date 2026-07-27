@@ -78,13 +78,13 @@ already", "converge these variants", before closing anything.
 
 [→ skills/pattern-sweep](plugins/bitsbyd-skills/skills/pattern-sweep)
 
-### editor
+### editorial
 
 De-AI-slopify writing and find — then keep — the author's voice. A named catalogue
 of AI-slop patterns (staccato fragment hooks, mirror formulas,
 labels-as-transitions), a banned-word list, and hard rules against content-bait
 fragments, manufactured tension, and inventing the author's opinions. Maintains a
-persistent **voice profile** at `~/.claude/editor/voice.md` — personal
+persistent **voice profile** at `~/.claude/editorial/voice.md` — personal
 config, so it spans repos — and updates it from every accepted or rejected edit,
 so the voice sharpens over time. Modes for de-slopping, drafting, editorial
 review, and working on the voice itself; a repo's own voice guide still wins for
@@ -93,7 +93,7 @@ that repo's content.
 Trigger: "de-slop this", "make this sound like me", "find my voice", "does this
 sound AI-generated", "write a post about", or before publishing prose you drafted.
 
-[→ skills/editor](plugins/bitsbyd-skills/skills/editor)
+[→ skills/editorial](plugins/bitsbyd-skills/skills/editorial)
 
 ### architectural-review
 
@@ -130,7 +130,7 @@ claude-skills/
         ├── architectural-review/       # SKILL.md + references/
         ├── compound/                   # SKILL.md + references/ templates/ scripts/
         ├── pattern-sweep/              # SKILL.md + references/ templates/
-        ├── editor/                     # SKILL.md + references/
+        ├── editorial/                  # SKILL.md + references/
         └── prove-it/                   # SKILL.md + scripts/ templates/ docs/
 ```
 

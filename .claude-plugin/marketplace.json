@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "bitsbyd-skills",
-      "description": "Working skills for any project: compound (record decisions and findings where they will actually be found), pattern-sweep (fix the pattern, not the instance), editor (de-slop writing and keep the author's voice), architectural-review (evidence-grounded code health assessment), and prove-it (drive a UI at human pace and produce a visual evidence site).",
+      "description": "Working skills for any project: compound (record decisions and findings where they will actually be found), pattern-sweep (fix the pattern, not the instance), editorial (de-slop writing and keep the author's voice), architectural-review (evidence-grounded code health assessment), and prove-it (drive a UI at human pace and produce a visual evidence site).",
       "author": {
         "name": "Dylan Thomas",
         "url": "https://bitsby.me"

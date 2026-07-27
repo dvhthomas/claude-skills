@@ -1,6 +1,6 @@
 # The voice profile — a structured form, not a document
 
-`~/.claude/editor/voice.md` is machine-maintained state that happens to be
+`~/.claude/editorial/voice.md` is machine-maintained state that happens to be
 readable. Treat it like a database with a schema, not like prose: every session
 reads it the same way, writes it the same way, and a file that has drifted from
 the schema gets repaired, never freestyled around. One file, personal config,
