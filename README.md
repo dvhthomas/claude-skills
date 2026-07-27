@@ -1,8 +1,11 @@
 # claude-skills
 
-Personal Claude Code skills, packaged as a marketplace so they install in one command and work in both the **Claude Code terminal** and **Claude Code desktop**.
+Personal Claude Code skills, packaged as a marketplace so they install in one
+command and work in both the **Claude Code terminal** and **Claude Code desktop**.
 
-Each skill is published as its own plugin inside this marketplace, so you can install only the ones you want and update them independently.
+All the skills ship as a single plugin, `dt-skills`. One install, one update, and
+each skill still only loads when its trigger matches — so an unused skill costs a
+line of description, not context.
 
 ## Install
 
@@ -12,25 +15,23 @@ Inside any Claude Code session (terminal or desktop), add the marketplace once:
 /plugin marketplace add dvhthomas/claude-skills
 ```
 
-Then install whichever skills you want:
+Then install the plugin:
 
 ```
-/plugin install architectural-review@claude-skills
-/plugin install prove-it@claude-skills
+/plugin install dt-skills@claude-skills
 ```
 
-In the desktop app you can also browse and toggle the skills from **Settings → Plugins** after the marketplace has been added.
+In the desktop app you can also browse and toggle it from **Settings → Plugins**
+after the marketplace has been added. Restart the session and the skills are
+available as `dt-skills:<skill>`.
 
-Restart your Claude Code session and the skills are available.
+> Previously installed `architectural-review@claude-skills` or
+> `prove-it@claude-skills`? Those are now skills inside `dt-skills`. Run
+> `/plugin marketplace update claude-skills`, install `dt-skills`, then
+> `/plugin uninstall architectural-review@claude-skills` and
+> `/plugin uninstall prove-it@claude-skills`.
 
 ## Update
-
-```
-/plugin update architectural-review@claude-skills
-/plugin update prove-it@claude-skills
-```
-
-Or update everything from this marketplace at once:
 
 ```
 /plugin marketplace update claude-skills
@@ -39,51 +40,113 @@ Or update everything from this marketplace at once:
 ## Uninstall
 
 ```
-/plugin uninstall prove-it@claude-skills
+/plugin uninstall dt-skills@claude-skills
 /plugin marketplace remove claude-skills
 ```
 
-## Available skills
+## The skills
+
+### compound
+
+Capture what a change decided or learned, routed by **retrieval cost** rather than
+importance: decisions become dated ADRs, findings become knowledge notes whose
+front matter is a trigger (`applies_to` while planning, `symptoms` while stuck),
+and only a rule that every session needs earns a line in `AGENTS.md`/`CLAUDE.md`.
+Prefers enforcement to prose — if a rule can be a CI gate or a test, write the
+check and let the record explain why the gate exists. Ships templates, the
+knowledge-note contract, an adoption guide for repos with no records yet, and a
+portable CI gate that blocks a merge until a commit declares
+`compound: <path>` or `compound: none — <reason>`.
+
+Trigger: "capture what we learned", "record this decision", "should this be an
+ADR", before merging anything substantive, after an incident.
+
+[→ skills/compound](plugins/dt-skills/skills/compound)
+
+### pattern-sweep
+
+Fix the **pattern**, not the instance. The same defect usually exists in a second
+file in a different disguise, and the same control usually exists in three
+hand-rolled variants. Forces you to state the mechanism (not the symptom), sweep
+with a command someone can re-run, mark every occurrence fixed/exempt/assess, ship
+a mechanical check where one is possible — and write the deferred list to the
+project's real sink (`bd`, GitHub Issues, a tracker MCP, an in-repo file), never to
+chat. Ships the issue and PR templates that make the sweep a required field.
+
+Trigger: "fix this bug", "is this happening anywhere else", "we fixed this
+already", "converge these variants", before closing anything.
+
+[→ skills/pattern-sweep](plugins/dt-skills/skills/pattern-sweep)
+
+### plain-prose
+
+De-AI-slopify writing and find — then keep — the author's voice. A named catalogue
+of AI-slop patterns (staccato fragment hooks, mirror formulas,
+labels-as-transitions), a banned-word list, and hard rules against content-bait
+fragments, manufactured tension, and inventing the author's opinions. Maintains a
+persistent **voice profile** at `~/.claude/plain-prose/voice.md` — personal
+config, so it spans repos — and updates it from every accepted or rejected edit,
+so the voice sharpens over time. Modes for de-slopping, drafting, editorial
+review, and working on the voice itself; a repo's own voice guide still wins for
+that repo's content.
+
+Trigger: "de-slop this", "make this sound like me", "find my voice", "does this
+sound AI-generated", "write a post about", or before publishing prose you drafted.
+
+[→ skills/plain-prose](plugins/dt-skills/skills/plain-prose)
 
 ### architectural-review
 
-Evidence-grounded architectural review of a codebase. Produces a confidence-calibrated assessment of readability, maintainability, and quality, with each claim tied back to specific code that was read or traced. Triggers on requests like "review this codebase", "what should we refactor", "is this code aging well", or any broader-than-a-PR design review.
+Evidence-grounded architectural review of a codebase. Produces a
+confidence-calibrated assessment of readability, maintainability, and quality,
+with each claim tied back to specific code that was read or traced.
 
-[→ plugins/architectural-review](plugins/architectural-review)
+Trigger: "review this codebase", "what should we refactor", "is this code aging
+well", or any design review broader than a single PR.
+
+[→ skills/architectural-review](plugins/dt-skills/skills/architectural-review)
 
 ### prove-it
 
-Proves an interactive UI works by driving it at a human pace through a real environment (real browser, real terminal, real launchable app) and producing a self-contained static evidence site (the **Prove It** viewer) the human reviewer can scrub through. Runs *after* tests pass — tests prove code correctness, this proves the human experience.
+Proves an interactive UI works by driving it at a human pace through a real
+environment (real browser, real terminal, real launchable app) and producing a
+self-contained static evidence site (the **Prove It** viewer) the human reviewer
+can scrub through. Runs *after* tests pass — tests prove code correctness, this
+proves the human experience.
 
-[→ plugins/prove-it](plugins/prove-it)
+Trigger: "prove to me that this is working", "show me it works", "demo this end to
+end", or proactively after finishing significant UI work.
+
+[→ skills/prove-it](plugins/dt-skills/skills/prove-it)
 
 ## Repo layout
 
 ```
 claude-skills/
 ├── .claude-plugin/marketplace.json     # the marketplace manifest
-└── plugins/
-    ├── architectural-review/
-    │   ├── .claude-plugin/plugin.json
-    │   └── skills/architectural-review/
-    │       ├── SKILL.md
-    │       └── references/
-    └── prove-it/
-        ├── .claude-plugin/plugin.json
-        └── skills/prove-it/
-            ├── SKILL.md
-            ├── README.md
-            ├── scripts/
-            ├── templates/
-            └── docs/
+└── plugins/dt-skills/
+    ├── .claude-plugin/plugin.json
+    └── skills/
+        ├── architectural-review/       # SKILL.md + references/
+        ├── compound/                   # SKILL.md + references/ templates/ scripts/
+        ├── pattern-sweep/              # SKILL.md + references/ templates/
+        ├── plain-prose/                # SKILL.md + references/
+        └── prove-it/                   # SKILL.md + scripts/ templates/ docs/
 ```
 
 ## Adding a new skill
 
-1. Create `plugins/<skill-name>/.claude-plugin/plugin.json`.
-2. Put the skill at `plugins/<skill-name>/skills/<skill-name>/SKILL.md` (plus any supporting files alongside it).
-3. Add an entry for the new plugin in `.claude-plugin/marketplace.json`.
-4. Commit and push. Anyone subscribed to this marketplace can then run `/plugin install <skill-name>@claude-skills`.
+1. Put it at `plugins/dt-skills/skills/<skill-name>/SKILL.md`, with any supporting
+   `references/`, `templates/`, or `scripts/` alongside it.
+2. Write the front-matter `description:` as a list of triggers — it is the only
+   part loaded into every session, and it is what decides whether the skill ever
+   fires.
+3. Add a section to this README.
+4. Commit and push. Anyone subscribed runs
+   `/plugin marketplace update claude-skills` to pick it up.
+
+Adding a skill needs no change to `marketplace.json` — that is the payoff of the
+single-plugin layout.
 
 ## License
 

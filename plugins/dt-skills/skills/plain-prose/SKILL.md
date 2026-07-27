@@ -1,0 +1,131 @@
+---
+name: plain-prose
+description: De-AI-slopify writing and find/keep the author's voice. Use whenever you write or edit prose a human will read as the author's own words — blog posts, READMEs, release notes, design docs, PR descriptions, newsletters. Maintains a persistent voice profile at ~/.claude/plain-prose/voice.md that spans repos and improves every time the author accepts or rejects an edit. Trigger on "de-slop this", "make this sound like me", "does this sound AI-generated", "find my voice", "update my voice profile", "write a post about", "draft the README", "edit this draft", "review my writing", "/plain-prose". Also trigger PROACTIVELY as a self-check before committing or publishing any prose you drafted. Not for code comments or commit messages.
+---
+
+# Plain prose
+
+Writing that reads like a person wrote it — and specifically like *this* person
+wrote it. Most drafts fail in two separable ways: the sentence shapes advertise
+that a model produced them (slop), and the survivors sound like anyone (no
+voice). This skill fixes both, and it **learns**: every session where the author
+accepts or rejects an edit is evidence about their voice, and that evidence
+outlives the session and the repo.
+
+## Modes
+
+Pick by what you were handed. All modes start with the voice ladder below.
+
+| You were asked to… | Mode |
+|---|---|
+| clean up existing text ("de-slop", "make this sound like me", "does this sound AI?") | **De-slop** — the default when given text and no other instruction |
+| write something new | **Draft** — write in the author's voice from the start; a draft that needs de-slopping afterwards was drafted wrong |
+| give editorial feedback ("review", "edit pass", "second pair of eyes") | **Review** — run [references/editorial-review.md](references/editorial-review.md); report findings by severity, change nothing |
+| work on the voice itself ("find my voice", "update my profile") | **Voice** — build or refine the profile directly, below |
+
+## The voice ladder — resolve before writing a word
+
+1. **The repo's own voice guide** (`voice-guide.md`, `STYLE.md`, a writing section
+   in `AGENTS.md`/`CLAUDE.md`). Wins for that repo's content, including over the
+   personal profile — a project may deliberately sound different from its author.
+2. **The personal voice profile**: `~/.claude/plain-prose/voice.md`. Cross-repo,
+   survives every session. If it exists, read it — it is the author's accumulated
+   self, not a suggestion.
+3. **The author's published writing** — two or three recent pieces from the same
+   surface (`content/`, `docs/`, past release notes). Use to fill gaps the profile
+   doesn't cover, and as raw material for building one.
+4. **This skill's defaults** — the slop catalogue and hard rules in
+   [references/style-rules.md](references/style-rules.md). These apply in every
+   mode regardless of rung; a voice profile can *override* a default ("I actually
+   like em dashes"), but silence means the defaults hold.
+
+Say which rungs you used. If rung 2 is empty, offer once — not repeatedly — to
+build the profile; it takes ten minutes and pays forever.
+
+## De-slop mode
+
+1. Read the whole piece first. Then sweep with
+   [references/style-rules.md](references/style-rules.md): banned words, the named
+   slop patterns, fragment-bait, manufactured tension, invented opinions,
+   em-dash density.
+2. Rewrite each hit **in the author's voice**, not merely into neutral prose —
+   de-slopped-to-generic is a second kind of slop. When the profile shows how the
+   author would say it, say it that way.
+3. Never alter facts, quotes, code, or claims while rewriting shape. If a sentence
+   is slop *because* it asserts an opinion the author never stated, cut it or flag
+   it — don't launder it into better prose.
+4. Present changes so acceptance and rejection are visible (a diff, or quoted
+   before/after pairs for the significant ones) — the visibility is what feeds
+   the learning loop.
+
+## Voice mode
+
+Build or refresh `~/.claude/plain-prose/voice.md`, structured per
+[references/voice-profile.md](references/voice-profile.md).
+
+- **Cold start**: gather 3–5 pieces the author says sound like them (links, files,
+  or pasted). Extract what is *distinctive*, not what is good: sentence rhythm,
+  how they open, how they stop, signature moves, self-deprecation, profanity
+  level, what they never do. Ask the author to confirm each observation — the
+  profile records their judgement, not your inference. Mark anything they haven't
+  confirmed as `(inferred)`.
+- **From a repo guide**: a good repo voice guide (rung 1) is seed material — copy
+  the parts the author says are *them* rather than *the project* into the
+  profile, and note the source.
+- **Refresh**: append, don't rewrite. The profile carries dated entries so the
+  author can see their own drift. Prune only entries the author disavows.
+
+The profile lives in personal config, not a repo, deliberately: a voice spans
+repos, and half its content ("I overuse X when tired") is nobody else's business.
+If the author wants a public, per-project version, that is the repo voice guide —
+offer to distill one from the profile, minus the private notes.
+
+## Step back — the whole-piece check, repeated
+
+Line edits can all pass while the piece fails. In De-slop and Draft modes, stop
+at natural boundaries — after the first draft of a section, after a sweep, before
+handing anything over — and reread the piece **start to finish as a reader**, not
+as its editor. Five questions, held in your head, no report unless something
+fails:
+
+1. **Flow** — does each section earn the next, or do ideas jump?
+2. **Coherence** — is it still making one point? Name the point in a sentence.
+3. **Simpler** — what could be cut or merged with nothing lost? Cut it.
+4. **Voice or neutrality** — does it sound like the author; or, if neutrality is
+   the point (a spec, a changelog), is it *cleanly* neutral rather than
+   half-flavored?
+5. **Claims** — does every factual claim trace to a source or the author's own
+   words, and every opinion to something the author actually said? The subtle
+   failure is false attribution: a "fact" or judgement you invented wearing the
+   author's byline. Flag those; never patch them silently.
+
+Fix what fails, then continue. Don't re-litigate passes — the point is a
+recurring glance at the whole, not a standing audit. The full, itemized version
+of these checks is Review mode's
+[references/editorial-review.md](references/editorial-review.md); load that file
+only when actually reviewing.
+
+## The learning loop — run it in every mode
+
+At the end of any session where the author reacted to your prose — accepted an
+edit, rejected one, rephrased your suggestion their own way — fold what you
+learned into the profile:
+
+- a rejection is a rule: record what they refused and, if stated, why;
+- a rephrase is gold: record their version next to yours as a before/after pair;
+- an acceptance of something you were unsure about confirms an `(inferred)` entry
+  — promote it.
+
+Two or three lines per session, dated, in the profile's log section. Ask before
+the first write in a session ("want me to keep updating your voice profile as we
+go?"); after a yes, keep folding in silently and mention it once at the end. If
+they say no, don't ask again that session.
+
+## Before you call it done — every mode
+
+1. Sweep your own output against the slop catalogue and banned words in
+   [references/style-rules.md](references/style-rules.md).
+2. Re-read every sentence expressing a judgment: did the author actually say it?
+3. State the piece in one sentence; if you can't, the structure is wrong.
+4. Say what you assumed, what you couldn't verify, and which facts you still need
+   from the author.
