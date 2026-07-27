@@ -155,9 +155,13 @@ Rules that keep the deferred list usable:
 - **Link back** to the issue or PR where the pattern was named, so the mechanism and
   its evidence travel with the work.
 - **Ask before filing on a public or shared tracker.** Show the user the list you
-  intend to create — titles and bodies — and create them after they say go. A batch
-  of issues is visible to other people, and a wrong batch is tedious to unpick. In
-  a local sink (`bd`, a repo file) just do it and report what you wrote.
+  intend to create — titles and bodies — and create them after they say go, using
+  whatever approval affordance the host agent has (a question widget, a plan
+  approval, or a plain "reply yes to file these"). A batch of issues is visible to
+  other people, and a wrong batch is tedious to unpick. In a local sink (`bd`, a
+  repo file) just do it and report what you wrote. Running non-interactively with
+  no way to ask? File nothing shared — put the fully-drafted items in the PR body
+  or report, marked as proposed, so a human can create them with one paste.
 
 ```markdown
 **The pattern:** a CSS-module class losing a specificity tie to a global `[data-*]` rule.

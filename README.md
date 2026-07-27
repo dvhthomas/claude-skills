@@ -7,6 +7,13 @@ All the skills ship as a single plugin, `bitsbyd-skills`. One install, one updat
 each skill still only loads when its trigger matches — so an unused skill costs a
 line of description, not context.
 
+The skills are host-agnostic: they're written for any agent that reads
+`SKILL.md` files (Claude Code, Gemini, Codex, …). Interactive moments use the
+host's native affordances — question blocks, multi-select option widgets — when
+they exist, degrade to numbered lists with an explicit reply grammar when they
+don't, and never stall a non-interactive run: choices land in the deliverable
+instead.
+
 ## Install
 
 Inside any Claude Code session (terminal or desktop), add the marketplace once:

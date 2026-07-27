@@ -12,6 +12,33 @@ voice). This skill fixes both, and it **learns**: every session where the author
 accepts or rejects an edit is evidence about their voice, and that evidence
 outlives the session and the repo.
 
+## Interaction — use the host's native affordances
+
+This skill runs under different agents (Claude Code, Gemini, Codex, …) with
+different interactive surfaces. Every choice you offer the author follows the
+same three-tier ladder, picked by what the host actually provides — never by
+assuming one host:
+
+1. **Native widgets.** If the host has structured question blocks, single- or
+   multi-select option widgets, diff previews, or plan-approval prompts, use
+   them: single-select for one-of questions (the register question),
+   multi-select for accept/reject sets (review findings, skeleton
+   keep/cut/merge). Respect the widget's limits — batch related items, keep
+   labels short, put the detail in the option description.
+2. **Plain markdown.** No widgets? A numbered list plus one question with an
+   explicit reply grammar: *"Reply with the numbers to apply (e.g. `1 3 4`),
+   `all`, or `none`."* Number items once, stably — if the author replies about
+   "3", item 3 must still mean the same thing.
+3. **Non-interactive** (CI, a pipeline, a fire-and-forget prompt). Never stall
+   waiting for input: apply nothing that needs approval, and write the full
+   choice list into the deliverable instead — a review report next to the file,
+   or `[NEED]`/`<!-- REVIEW: -->` markers in it — so the author decides on their
+   own time.
+
+Whatever the tier, the substance must survive in the transcript or the artifact,
+never only inside a widget: a finding is quoted text + problem + proposed fix
+wherever it is displayed.
+
 ## Modes
 
 Pick by what you were handed. All modes start with the voice ladder below.
@@ -46,11 +73,15 @@ Say which rungs you used. If rung 2 is empty, offer once — not repeatedly — 
 build the profile; it takes ten minutes and pays forever.
 
 **Whole ladder empty** (no guide, no profile, no corpus to read)? Don't silently
-default — ask ONE question about the target register before writing:
+default — ask ONE question about the target register before writing (a
+single-select, via the interaction ladder):
 
 > What voice should this have? — match examples I'll give you · casual/personal
 > (blog, social) · professional-warm (Slack, team docs) · formal/business ·
 > neutral documentation
+
+In a non-interactive run, use neutral documentation register and say so in the
+deliverable.
 
 Use the answer for this piece, and offer to record it as the seed of the profile
 (a `Surfaces` subsection for this kind of writing). One question, then write —
@@ -91,8 +122,8 @@ that sentence is the shape of the workflow:
    Placeholders are the hard no-invented-facts rule made visible: a skeleton
    never papers over a missing fact with a plausible one.
 3. **Confirm the skeleton before fleshing out.** Reordering sections costs
-   nothing now and a rewrite later. Present it as choices where the interface
-   allows (keep/cut/merge per section).
+   nothing now and a rewrite later. Present keep/cut/merge per section via the
+   interaction ladder.
 4. **Flesh out one or two sections at a time**, in voice, keeping unfilled
    `[NEED]` markers verbatim in the text — never resolve one yourself. Iterate
    at section grain; each reaction feeds the learning loop.
@@ -109,11 +140,10 @@ reject one by one — not an essay, and not silent edits.
    [references/editorial-review.md](references/editorial-review.md). Each finding
    is atomic — one problem, the quoted text, the proposed fix — so it can be
    accepted or rejected on its own.
-2. Present findings as checkable choices, must-fix first. Where the interface
-   supports multi-select questions, use them (batch related findings, keep each
-   option's label short: `§2 "the hidden tax of" — slop`, with the rewrite in the
-   description). Otherwise print a numbered list and ask which to apply. Nits the
-   author would obviously rather skim go in a summary line, not the checklist.
+2. Present findings as checkable choices, must-fix first, via the interaction
+   ladder (label short: `§2 "the hidden tax of" — slop`; rewrite in the
+   description or list body). Nits the author would obviously rather skim go in
+   a summary line, not the checklist.
 3. Apply exactly the accepted set to the file. No bonus edits along the way —
    an unaccepted improvement is a finding for the next round, not a stowaway.
 4. Every rejection is learning-loop input: a rejected voice finding is a voice
