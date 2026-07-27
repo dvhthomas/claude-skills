@@ -1,10 +1,10 @@
-# The voice profile — `~/.claude/plain-prose/voice.md`
+# The voice profile — `~/.claude/editor/voice.md`
 
 One file, personal config, never in a repo. It spans every project the author
 writes in, and it grows a few lines at a time from real editing sessions rather
 than being written once and rotting.
 
-Create the directory if needed (`mkdir -p ~/.claude/plain-prose`). If the file
+Create the directory if needed (`mkdir -p ~/.claude/editor`). If the file
 exists, **append and amend — never regenerate.** A regenerated profile destroys
 the log that makes it trustworthy.
 

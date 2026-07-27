@@ -1,9 +1,9 @@
 ---
-name: plain-prose
-description: De-AI-slopify writing and find/keep the author's voice. Use whenever you write or edit prose a human will read as the author's own words — blog posts, READMEs, release notes, design docs, PR descriptions, newsletters. Maintains a persistent voice profile at ~/.claude/plain-prose/voice.md that spans repos and improves every time the author accepts or rejects an edit. Trigger on "de-slop this", "make this sound like me", "does this sound AI-generated", "find my voice", "update my voice profile", "write a post about", "draft the README", "edit this draft", "review my writing", "/plain-prose". Also trigger PROACTIVELY as a self-check before committing or publishing any prose you drafted. Not for code comments or commit messages.
+name: editor
+description: De-AI-slopify writing and find/keep the author's voice. Use whenever you write or edit prose a human will read as the author's own words — blog posts, READMEs, release notes, design docs, PR descriptions, newsletters. Maintains a persistent voice profile at ~/.claude/editor/voice.md that spans repos and improves every time the author accepts or rejects an edit. Trigger on "de-slop this", "make this sound like me", "does this sound AI-generated", "find my voice", "update my voice profile", "write a post about", "draft the README", "edit this draft", "review my writing", "/editor". Also trigger PROACTIVELY as a self-check before committing or publishing any prose you drafted. Not for code comments or commit messages.
 ---
 
-# Plain prose
+# Editor
 
 Writing that reads like a person wrote it — and specifically like *this* person
 wrote it. Most drafts fail in two separable ways: the sentence shapes advertise
@@ -28,7 +28,7 @@ Pick by what you were handed. All modes start with the voice ladder below.
 1. **The repo's own voice guide** (`voice-guide.md`, `STYLE.md`, a writing section
    in `AGENTS.md`/`CLAUDE.md`). Wins for that repo's content, including over the
    personal profile — a project may deliberately sound different from its author.
-2. **The personal voice profile**: `~/.claude/plain-prose/voice.md`. Cross-repo,
+2. **The personal voice profile**: `~/.claude/editor/voice.md`. Cross-repo,
    survives every session. If it exists, read it — it is the author's accumulated
    self, not a suggestion.
 3. **The author's published writing** — two or three recent pieces from the same
@@ -60,7 +60,7 @@ build the profile; it takes ten minutes and pays forever.
 
 ## Voice mode
 
-Build or refresh `~/.claude/plain-prose/voice.md`, structured per
+Build or refresh `~/.claude/editor/voice.md`, structured per
 [references/voice-profile.md](references/voice-profile.md).
 
 - **Cold start**: gather 3–5 pieces the author says sound like them (links, files,
