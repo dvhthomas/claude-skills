@@ -1,6 +1,6 @@
 ---
 name: editor
-description: De-AI-slopify writing and find/keep the author's voice. Use whenever you write or edit prose a human will read as the author's own words — blog posts, READMEs, release notes, design docs, PR descriptions, newsletters. Maintains a persistent voice profile at ~/.claude/editor/voice.md that spans repos and improves every time the author accepts or rejects an edit. Trigger on "de-slop this", "make this sound like me", "does this sound AI-generated", "find my voice", "update my voice profile", "write a post about", "draft the README", "edit this draft", "review my writing", "/editor". Also trigger PROACTIVELY as a self-check before committing or publishing any prose you drafted. Not for code comments or commit messages.
+description: De-AI-slopify writing and find/keep the author's voice. Use whenever you write or edit prose a human will read as the author's own words — blog posts, READMEs, release notes, design docs, PR descriptions, newsletters. Maintains a persistent voice profile at ~/.claude/editor/voice.md that spans repos and improves every time the author accepts or rejects an edit. Trigger on "de-slop this", "make this sound like me", "does this sound AI-generated", "find my voice", "update my voice profile", "write a post about", "draft the README", "edit this draft", "review my writing", "write me a skeleton article", "author a post", "/editor". Also trigger PROACTIVELY as a self-check before committing or publishing any prose you drafted. Not for code comments or commit messages.
 ---
 
 # Editor
@@ -19,7 +19,7 @@ Pick by what you were handed. All modes start with the voice ladder below.
 | You were asked to… | Mode |
 |---|---|
 | clean up existing text ("de-slop", "make this sound like me", "does this sound AI?") | **De-slop** — the default when given text and no other instruction |
-| write something new | **Draft** — write in the author's voice from the start; a draft that needs de-slopping afterwards was drafted wrong |
+| write something new ("write me a…", "draft a…", "author a…", "skeleton article where I want to…") | **Draft** — interview once, skeleton first, then flesh out in the author's voice (below); a draft that needs de-slopping afterwards was drafted wrong |
 | give editorial feedback ("review", "edit pass", "an editorial review of <file>") | **Review** — findings become an accept/reject checklist; apply only what's accepted (below) |
 | work on the voice itself ("find my voice", "update my profile") | **Voice** — build or refine the profile directly, below |
 
@@ -45,6 +45,17 @@ Pick by what you were handed. All modes start with the voice ladder below.
 Say which rungs you used. If rung 2 is empty, offer once — not repeatedly — to
 build the profile; it takes ten minutes and pays forever.
 
+**Whole ladder empty** (no guide, no profile, no corpus to read)? Don't silently
+default — ask ONE question about the target register before writing:
+
+> What voice should this have? — match examples I'll give you · casual/personal
+> (blog, social) · professional-warm (Slack, team docs) · formal/business ·
+> neutral documentation
+
+Use the answer for this piece, and offer to record it as the seed of the profile
+(a `Surfaces` subsection for this kind of writing). One question, then write —
+a register interview is not a voice interview.
+
 ## De-slop mode
 
 1. Read the whole piece first. Then sweep with
@@ -60,6 +71,34 @@ build the profile; it takes ten minutes and pays forever.
 4. Present changes so acceptance and rejection are visible (a diff, or quoted
    before/after pairs for the significant ones) — the visibility is what feeds
    the learning loop.
+
+## Draft mode
+
+Voice applies at generation time, not as a post-fact cleanup. "Write me a
+skeleton article where I want to…" is the canonical invocation, and the shape of
+that sentence is the shape of the workflow:
+
+1. **Interview once, in one batch.** Theme and the one point the piece makes;
+   surface and audience (selects the `Surfaces` rules and the register); the
+   facts, opinions, and war stories the author owns; examples to emulate, if any;
+   rough length. Don't drip questions across the session — ask what you need,
+   then write.
+2. **Skeleton first, prose second.** Produce: 2–3 title options, the section
+   list with one line each on what that section does for the point, where
+   evidence (links, output, screenshots) will sit, and an explicit
+   `[NEED: …]` placeholder everywhere only the author can fill the gap —
+   `[NEED: what made this hard, in your words]`, `[NEED: the actual error]`.
+   Placeholders are the hard no-invented-facts rule made visible: a skeleton
+   never papers over a missing fact with a plausible one.
+3. **Confirm the skeleton before fleshing out.** Reordering sections costs
+   nothing now and a rewrite later. Present it as choices where the interface
+   allows (keep/cut/merge per section).
+4. **Flesh out one or two sections at a time**, in voice, keeping unfilled
+   `[NEED]` markers verbatim in the text — never resolve one yourself. Iterate
+   at section grain; each reaction feeds the learning loop.
+5. **Run the step-back check** (below) when the last section lands, and sweep
+   your own output per "Before you call it done". A `[NEED]` still standing at
+   the end goes in the handoff list, not under the rug.
 
 ## Review mode
 
