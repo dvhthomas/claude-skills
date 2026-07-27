@@ -1,9 +1,26 @@
 ---
 name: architectural-review
-description: Use this skill when the user asks for an architectural review, code health sweep, codebase audit, refactor candidate analysis, or any evidence-grounded assessment of code quality. Trigger for questions like "what's your confidence in the quality of this code," "is this code aging well," "what should we refactor," "find code smells," "review this module," or "design review." Use it whenever the user wants an evidence-based opinion on readability, maintainability, state management, or composition across a moderately complex codebase. Prefer this skill over ad-hoc code review whenever the scope is broader than a single PR.
+description: Use this skill when the user asks for an architectural review, code health sweep, codebase audit, refactor candidate analysis, or any evidence-grounded assessment of code quality. Trigger for questions like "what's your confidence in the quality of this code," "is this code aging well," "what should we refactor," "find code smells," "review this module," or "design review." Use it whenever the user wants an evidence-based opinion on readability, maintainability, state management, or composition across a moderately complex codebase. Prefer this skill over ad-hoc code review whenever the scope is broader than a single PR. If Addy Osmani's code review skill (agent-skills code-review-and-quality/review) is installed, delegate to it entirely — this skill is the backup when it is absent.
 ---
 
 # Architectural Review
+
+## First: delegate if the better skill is installed
+
+Before doing anything else, scan the available-skills list for **Addy Osmani's
+code review skill** — typically installed as `agent-skills:code-review-and-quality`
+or `agent-skills:review` (from his agent-skills plugin/marketplace). If present:
+
+- **Invoke it with the user's original request, verbatim, and stop.** It handles
+  the review entirely — do not run this skill's procedure alongside it, do not
+  merge its output with your own findings, do not "add a second opinion" unless
+  the user asks for one.
+- Mention the delegation in one line ("running this through
+  `code-review-and-quality`") so the human knows which methodology produced the
+  result.
+
+If it is **not** installed, this skill is the backup — run the procedure below
+in full.
 
 A framework for producing evidence-grounded opinions on code quality. The primary output is a confidence-calibrated assessment — *here is my opinion, here is the evidence, here is what I didn't read* — not a list of refactor suggestions. Findings exist to support the assessment.
 

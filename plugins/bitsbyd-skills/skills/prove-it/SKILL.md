@@ -1,6 +1,6 @@
 ---
 name: prove-it
-description: Use this skill to prove an interactive UI works the way a human would experience it — exploratory verification, not scripted testing. Trigger PROACTIVELY whenever you have just finished a significant chunk of UI/UX work (new screen, non-trivial flow change, redesign, user-visible bug fix) and tests pass — passing tests prove code correctness, not human experience. Also trigger on explicit asks like "prove to me that this is working", "show me it works", "demo this end to end", "verify the UX". Skip for backend-only changes, trivial copy/color tweaks, or in-development sanity checks. The skill forces you to drive the app at human pace in a real, visible environment (browser window, real terminal, launched app — never headless), capture video and screenshots of realistic interactions including 1–2 small human-style mistakes per scenario, and produce a self-contained static evidence site (the "Prove It" viewer) the human opens in a browser. Every scenario, video, and screenshot has a stable permalink so the human can paste a link back with "I expected X here, this shows Y". When something doesn't pass — capture failure or in-flow misbehavior — record faithful evidence and ASK the human whether to loop back and fix, or stop with a summary. Do not assume.
+description: Use this skill to prove an interactive UI works the way a human would experience it — exploratory verification, not scripted testing — and to poke holes in an e2e suite by behaving like a slightly chaotic human. Trigger PROACTIVELY whenever you have just finished a significant chunk of UI/UX work (new screen, non-trivial flow change, redesign, user-visible bug fix) and tests pass — passing tests prove code correctness, not human experience. Also trigger on explicit asks like "prove to me that this is working", "show me it works", "demo this end to end", "verify the UX", "act like a chaos monkey on this app", "what do the e2e tests miss", "poke holes in the test suite". Skip for backend-only changes, trivial copy/color tweaks, or in-development sanity checks. The skill forces you to drive the app at human pace in a real, visible environment (a live browser the human can watch, a real terminal, a launched app — never headless), make 1–2 small human-style mistakes per scenario, capture evidence (stills always; video when asked or unwatched), and produce a self-contained static evidence site (the "Prove It" viewer) with stable permalinks so the human can paste one back with "I expected X here, this shows Y". Non-pass findings are routed to the project's work sink (bd, GitHub Issues, a tracker, or the report) so they become tracked work, and the human picks what to tackle via a structured question. Do not assume.
 ---
 
 # prove-it
@@ -29,15 +29,44 @@ Skip for backend-only changes, trivial UI tweaks (a copy edit, a color change), 
 
 Three things you must do, no exceptions:
 
-1. **Use a real, human-visible environment.** A real browser window the human could see (not headless). A real terminal the human could open. A real launched desktop app. If you find yourself reaching for a virtualized DOM, a sandbox, or a "fake browser", stop — that is not what this skill is for.
+1. **Use a real, human-visible environment.** A live browser the human can watch — the host's native browser pane (Claude Code's Browser tools), their real Chrome via a browser MCP, or a headed Playwright window. A real terminal the human could open. A real launched desktop app. If you find yourself reaching for a virtualized DOM, a sandbox, headless anything, or a "fake browser", stop — that is not what this skill is for.
 
 2. **Move at human pace.** 300–800ms between discrete actions. 1–2s reading pause after any nontrivial state change (page load, modal, toast, async update). Type at ~80–180ms per character. Move the mouse, do not teleport. Hover before deciding on destructive buttons. Scroll if content is below the fold.
 
-3. **Show your work to the human.** Produce the Prove It viewer and verify it opens. The human reviews video and stills to confirm you actually behaved like a human. If the videos look robotic, you failed the contract — even if the app worked.
+3. **Show your work to the human.** Produce the Prove It viewer and verify it opens. The human confirms from what they watched live and from the stills (and video, when recorded) that you actually behaved like a human. If the run looks robotic, you failed the contract — even if the app worked.
 
 ## Quirky human mistakes — sparingly
 
 Hard cap: **1–2 small recoveries per scenario.** Pick from: typo + backspace, wrong adjacent field click + retry, submit-without-required-field + see-error + fix, wrong nav link + back. Avoid mistakes in destructive flows, mistakes that surface unrelated bugs, mistakes in payment/auth, and stacking mistakes. More than that and the app looks broken.
+
+## Hole-poking mode — targeting the seams of the e2e suite
+
+When the ask is "what do the tests miss" / "chaos monkey this" (or the project
+has an e2e suite and you're choosing scenarios anyway), aim the humanity at the
+suite's blind spots instead of wandering at random:
+
+1. **Read the suite first.** Skim the e2e specs (Playwright/Cypress/etc.) and
+   list, in user-journey terms, what they actually prove — which flows, via
+   which entry points, with which inputs. Ten minutes of reading beats an hour
+   of duplicate walking.
+2. **Wander where they don't.** Scripted specs encode the happy path at machine
+   speed, so the seams are systematic: the *other* entry point to the same
+   feature (keyboard where the spec clicks, slash-menu where it uses the
+   toolbar); mid-flow corrections (type, backspace, retype — specs type once);
+   abandonment and return (open a modal, Esc, reopen); half-finished state
+   (navigate away with a dirty form); paste instead of type; double-submit;
+   resize mid-flow; the back button anywhere. Your 1–2 human mistakes per
+   scenario are the probe — a spec never mistypes.
+3. **Name the gap in the finding.** Every non-pass scenario gets a `suite_gap`
+   line in its metadata: which spec file is nearest to this journey and what
+   assertion it lacks — e.g. `e2e/editor.spec.ts inserts links via toolbar only;
+   nothing types Cmd-K or tabs through placeholders`. "No spec is anywhere
+   near this" is a valid value and itself a finding.
+
+The output difference: a plain run tells the human "this feels off"; a
+hole-poking run also tells them "and here is the test that would have caught
+it" — which is what makes the findings turn into suite improvements rather
+than one-off fixes.
 
 ## Workflow
 
@@ -81,16 +110,15 @@ If the launch command and one journey are clear from context, **start the run**.
 
 ### 2. Preflight — verify tools in one batch, before recording
 
-A permission prompt or "command not found" *mid-recording* corrupts the take. Up front:
+A permission prompt or "command not found" *mid-run* corrupts the take. Decide the driver and evidence tier (step 4) first, then verify **only what that choice needs** — a live-watched native-browser run with stills needs almost no preflight:
 
-- Verify the capture tools you'll use exist (e.g. `npx playwright --version`, `asciinema --version`, `which screencapture`).
-- On macOS, test screen recording with `screencapture -V 1 -v /tmp/test.mov` — if the file is a solid black/grey rectangle, Screen Recording permission is missing for the terminal/IDE running you.
-- For `computer-use`, call `request_access` for the target app now.
-- If you'll need Bash commands not yet allowlisted (`screencapture`, `asciinema`, `npx playwright`, `osascript`, and the platform opener — `open` on macOS, `xdg-open` on Linux, `start` on Windows — used to auto-open the viewer at the end of every iteration), ask the user to add them to `.claude/settings.json` in one batched message. The `update-config` skill can apply this.
+- **Native browser pane** (tier 1): nothing to verify beyond the pane opening. Do that now, not mid-scenario.
+- **Browser MCP / `computer-use`**: confirm the connection now; for `computer-use`, call `request_access` for the target app now.
+- **Only if video is planned**: verify the recorder exists (`which screencapture`, `npx playwright --version`). On macOS, test with `screencapture -V 1 -v /tmp/test.mov` — a solid black/grey file means Screen Recording permission is missing for the terminal/IDE running you.
+- **Only for TUIs with recording**: `asciinema --version`.
+- If you'll need shell commands not yet permitted (recorder, and the platform opener — `open` / `xdg-open` / `start` — used to auto-open the viewer), ask for them in one batched message now.
 
-**Ask before installing.** If a needed tool is missing, do NOT install it silently. Many capture deps are heavy (Playwright browsers are 200–400 MB; asciinema-player vendoring; ffmpeg). State what's missing and the install size, and ask the user to confirm — or offer a smaller fallback (Chrome MCP instead of Playwright, stills-only instead of video). Especially do not auto-install when the user might prefer a different driver.
-
-If anything's missing, stop and ask. Don't start a partial run, and don't make multi-hundred-MB decisions on the user's behalf.
+**Ask before installing.** If a needed tool is missing, do NOT install it silently. Capture deps are heavy (Playwright browsers are 200–400 MB; ffmpeg). State what's missing and the size, and ask — or offer the smaller fallback (native pane instead of Playwright, stills-only instead of video). If anything's missing, stop and ask; don't start a partial run.
 
 ### 2.5 Launch the app under test
 
@@ -124,16 +152,40 @@ A scenario should: cover a complete user-visible outcome (not a single click), b
 
 ### 4. Capture evidence
 
-Pick whatever drives the app, but you choose the *mode*:
+**Drivers, in preference order for web apps:**
 
-- **Web apps — preferred: drive the human's real Chrome via Chrome MCP** (`mcp__claude-in-chrome__*`). This is the *least magical* mode — the human watches their actual everyday browser do the work, can see it happen, can intervene. Capture stills with the MCP's screenshot tool; capture video by recording the visible browser window with `screencapture -V <duration> -v <out.mov>` (macOS) in a separate Bash call. The flakiness tradeoff (DOM-timing, contenteditable surprises) is worth the honesty.
-- **Web apps — fallback: Playwright with `headless: false` + visible window + `slowMo` + `recordVideo`.** Only if Chrome MCP isn't connected. Note in the scenario `notes` that you used a Playwright-spawned Chromium, not the human's browser. **Never headless under any circumstance** — that violates contract item 1 outright.
-- **Desktop apps (macOS):** `screencapture -V` for video, drive via `computer-use` MCP after `request_access`.
-- **TUIs:** `asciinema rec` for the session. Drive a real terminal app.
+1. **The host's native browser pane** (in Claude Code: the Browser tools —
+   `navigate`, `computer`, `read_page`). The human watches the run live in the
+   app itself — the strongest possible form of "a real, visible environment" —
+   and there is nothing to install. Capture stills with the pane's screenshot
+   action.
+2. **The human's real Chrome via a browser MCP** (Claude in Chrome or
+   equivalent), when the journey needs their logged-in sessions, extensions, or
+   profile. Same live-watching property.
+3. **Playwright, `headless: false` + visible window + `slowMo`** — only when
+   neither of the above exists. Note in the scenario `notes` that it was a
+   spawned Chromium, not the human's browser. **Never headless under any
+   circumstance** — that violates contract item 1 outright.
 
-The preference order for web apps is **honesty before reliability**. A flaky run on the user's real browser is better evidence than a clean run on a sandboxed simulacrum.
+**Desktop apps:** drive via `computer-use` after `request_access`; capture
+stills via its screenshot tool. **TUIs:** drive a real terminal app; capture
+via `asciinema rec` or stills.
 
-Universal rules: **90 seconds max per video. 1280x720 max resolution.** 4–8 still screenshots at key moments. Number them in order (`01-…`, `02-…`).
+**Evidence tiers — stills are mandatory, video is situational.** 4–8 numbered
+stills (`01-…`, `02-…`) at key moments, every run, no exceptions — they anchor
+the permalinks. Record video only when (a) the human asks for it, (b) the run
+is unwatched (they're away, or the driver has no live view), or (c) the finding
+is about motion itself — animation timing, a lingering modal, scroll jank —
+where a still can't carry it. When the human watched the run live in tiers 1–2,
+video adds hundreds of MB of tooling and little evidence; say video was skipped
+because the run was live-watched, and offer to re-run with recording if they
+want a shareable artifact. When you do record: **90 seconds max, 1280x720 max**
+(`screencapture -V` on macOS for a visible window, Playwright `recordVideo` in
+tier 3).
+
+The preference order is **honesty before reliability**. A flaky run in a
+browser the human can watch is better evidence than a clean run on a sandboxed
+simulacrum.
 
 ### 5. Write metadata — action, expected, observed, hypothesis
 
@@ -176,10 +228,13 @@ Schema:
       "expected": "After clicking Create, the modal closes immediately and the project view loads.",
       "observed": "Modal lingered ~600ms after the success toast appeared. I hovered the cursor as if confused before it closed.",
       "hypothesis": "Modal close-on-success isn't tied to the toast event — likely a stale setTimeout or a missing dispatch in the modal's submit handler. Look at NewProjectModal.tsx's onSubmit.",
+      "suite_gap": "e2e/projects.spec.ts creates a project but asserts only on the resulting URL — nothing observes the modal closing or the toast timing.",
       "duration_seconds": 38,
-      "video": "assets/create-first-project/video.webm",
-      "screenshots": [],
-      "notes": ""
+      "video": null,
+      "screenshots": [
+        { "file": "assets/create-first-project/01-lingering-modal.png", "caption": "Modal still open ~600ms after success toast" }
+      ],
+      "notes": "Live-watched in the native browser pane; video skipped."
     }
   ]
 }
@@ -201,7 +256,10 @@ Sharper edge cases:
 - **App crash mid-scenario** → problem.
 - **Capture failure** (broken video, missing screenshot, app crash before recording) → problem; mark `observed` as "couldn't capture: <what happened>" and continue.
 
-For non-pass scenarios, fill `expected`, `observed`, and `hypothesis`.
+For non-pass scenarios, fill `expected`, `observed`, and `hypothesis`. In
+hole-poking mode, also fill `suite_gap` — the nearest spec and the assertion it
+lacks (or "no spec is anywhere near this journey"). `video` is `null` when the
+run was live-watched and no video was recorded.
 
 **`app.name` — what to put here.** Use the most identifiable name for the project being proved. Derivation order:
 
@@ -260,6 +318,30 @@ Options (one per non-pass finding, then always these two at the end):
 ```
 
 If only one finding, still use the structured question — the per-finding option (named after the hypothesis) is more actionable than "loop back".
+
+### 9. Route findings to the work sink
+
+The viewer is evidence; it is not a work tracker, and findings that live only in
+it (or in this chat) evaporate. Whatever the human chooses to tackle now, the
+**rest** of the non-pass findings become tracked work in the project's real
+sink. Detect it the same way the `pattern-sweep` skill does (its
+[references/sinks.md](../pattern-sweep/references/sinks.md) has the per-tracker
+details): `bd`/beads if `.beads/` exists (run `bd prime` first), GitHub Issues
+via `gh`, a tracker MCP if one is connected, else a markdown summary committed
+or handed over.
+
+Per finding, one item:
+
+- **Title**: the hypothesis lead — `Modal close-on-success not tied to toast (NewProjectModal)`.
+- **Body**: `expected` / `observed` / `hypothesis` verbatim, the permalink
+  (`…/prove-it/current/index.html#<slug>`), the screenshot paths, and — in
+  hole-poking mode — the `suite_gap` line, which is the suggested test to add.
+- **Ask before filing on a shared tracker** (show titles + bodies, file on yes);
+  file freely in local sinks and report what you wrote. Non-interactive: emit
+  the drafted items in the report, marked proposed.
+
+An archive rotation must never orphan the work: the filed item carries the
+substance, so it survives even after `current/` rotates away.
 
 ## Always share the viewer — non-negotiable
 
@@ -328,10 +410,10 @@ Re-open the viewer (`open …`) and re-share the absolute path at the end of eve
 
 ## Structured questions — use AskUserQuestion
 
-Several decision points are multiple-choice, not open-ended. Use the `AskUserQuestion` tool for these — it gives the human a clean structured pick instead of a paragraph of prose to parse:
+Several decision points are multiple-choice, not open-ended. In Claude Code, use the `AskUserQuestion` tool — it gives the human a clean structured pick instead of a paragraph of prose to parse. Under another host, use its structured question tool if the tool list has one; otherwise a numbered list with "reply with a number" is the fallback. The decision points:
 
 - **Which journey to prove** — propose 3–5 concrete options as separate choices, each phrased as a user moment ("I'm writing markdown and want a link", not "test the link feature").
-- **Which driver** — Chrome MCP (default, drives your real browser) vs. Playwright (sandboxed Chromium fallback). Skip if `HUMAN_EVIDENCE.md` already records a preference.
+- **Which driver** — native browser pane (default) vs. the human's real Chrome (needs their sessions) vs. Playwright (last resort). Skip if `HUMAN_EVIDENCE.md` already records a preference.
 - **What to address when findings exist** — one option per non-pass finding (named after its hypothesis lead, e.g. "Fix DescriptorRenderer decoration parity"), plus "Investigate further first" and "Summary only" as the last two options. See section 8.
 - **Add / refine / remove a scenario** after the human reviews a run.
 
@@ -352,7 +434,9 @@ Do not skip, substitute, hand-edit metadata, or "fix it real quick" before repor
 
 ## Anti-patterns
 
-- **Headless. Robot speed. No video.** Violates the contract. The user can't tell what a human would see.
+- **Headless. Robot speed. No evidence.** Violates the contract. The user can't tell what a human would see. (Skipping *video* on a live-watched run is fine — skipping the stills and the viewer is not.)
+- **Recording video nobody asked for on a live-watched run.** Hundreds of MB of tooling for evidence the human already has. Stills + the viewer carry the record.
+- **Findings that live only in the viewer or the chat.** Route them to the work sink (step 9) or they evaporate on rotation.
 - **Writing assertions instead of exploring.** prove-it is feel-it-out, not scripted.
 - **Asking everything up front.** Block only on launch command + one journey. Ask for more only when the scenario demands it.
 - **Stacking 5 mistakes per scenario.** Hard cap is 1–2.

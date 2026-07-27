@@ -106,7 +106,9 @@ sound AI-generated", "write a post about", or before publishing prose you drafte
 
 Evidence-grounded architectural review of a codebase. Produces a
 confidence-calibrated assessment of readability, maintainability, and quality,
-with each claim tied back to specific code that was read or traced.
+with each claim tied back to specific code that was read or traced. If Addy
+Osmani's code review skill is installed, this skill delegates to it entirely and
+acts as the backup when it's absent.
 
 Trigger: "review this codebase", "what should we refactor", "is this code aging
 well", or any design review broader than a single PR.
@@ -115,14 +117,20 @@ well", or any design review broader than a single PR.
 
 ### prove-it
 
-Proves an interactive UI works by driving it at a human pace through a real
-environment (real browser, real terminal, real launchable app) and producing a
-self-contained static evidence site (the **Prove It** viewer) the human reviewer
-can scrub through. Runs *after* tests pass — tests prove code correctness, this
-proves the human experience.
+Proves an interactive UI works by driving it at a human pace — small typos,
+mis-clicks, hesitation included — through a real, live-watchable environment
+(the native browser pane first), and producing a self-contained static evidence
+site (the **Prove It** viewer) with stable permalinks. Doubles as a chaos monkey
+for e2e suites: hole-poking mode reads the specs first, wanders the seams they
+don't cover, and names the missing assertion in each finding (`suite_gap`).
+Non-pass findings route to the project's work sink (bd, GitHub Issues, a
+tracker) so they become tracked work. Stills always; video only when asked or
+unwatched. Runs *after* tests pass — tests prove code correctness, this proves
+the human experience.
 
-Trigger: "prove to me that this is working", "show me it works", "demo this end to
-end", or proactively after finishing significant UI work.
+Trigger: "prove to me that this is working", "show me it works", "act like a
+chaos monkey on this app", "what do the e2e tests miss", or proactively after
+finishing significant UI work.
 
 [→ skills/prove-it](plugins/bitsbyd-skills/skills/prove-it)
 
