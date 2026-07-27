@@ -15,20 +15,23 @@ outlives the session and the repo.
 ## Interaction — use the host's native affordances
 
 This skill runs under different agents (Claude Code, Gemini, Codex, …) with
-different interactive surfaces. Every choice you offer the author follows the
-same three-tier ladder, picked by what the host actually provides — never by
-assuming one host:
+different interactive surfaces. Identify the host you are running in, then pick
+the first tier that applies:
 
-1. **Native widgets.** If the host has structured question blocks, single- or
-   multi-select option widgets, diff previews, or plan-approval prompts, use
-   them: single-select for one-of questions (the register question),
-   multi-select for accept/reject sets (review findings, skeleton
-   keep/cut/merge). Respect the widget's limits — batch related items, keep
-   labels short, put the detail in the option description.
-2. **Plain markdown.** No widgets? A numbered list plus one question with an
-   explicit reply grammar: *"Reply with the numbers to apply (e.g. `1 3 4`),
-   `all`, or `none`."* Number items once, stably — if the author replies about
-   "3", item 3 must still mean the same thing.
+1. **The host's named widget.** Use the concrete affordance when you know it:
+
+   | Host | Affordance |
+   |---|---|
+   | Claude Code | the `AskUserQuestion` tool — one question per decision, options with short labels and the detail in `description`; `multiSelect: true` for accept/reject sets |
+   | Anything else | search your available tools for a structured question/choice tool (a schema taking a question plus options); use it the same way |
+
+   Single-select for one-of questions (the register question), multi-select for
+   accept/reject sets (review findings, skeleton keep/cut/merge). Respect the
+   widget's limits — batch related items, keep labels short.
+2. **Plain markdown.** No such tool in the list? A numbered list plus one
+   question with an explicit reply grammar: *"Reply with the numbers to apply
+   (e.g. `1 3 4`), `all`, or `none`."* Number items once, stably — if the author
+   replies about "3", item 3 must still mean the same thing.
 3. **Non-interactive** (CI, a pipeline, a fire-and-forget prompt). Never stall
    waiting for input: apply nothing that needs approval, and write the full
    choice list into the deliverable instead — a review report next to the file,

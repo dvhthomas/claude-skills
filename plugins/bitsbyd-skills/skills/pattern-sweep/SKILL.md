@@ -156,8 +156,9 @@ Rules that keep the deferred list usable:
   its evidence travel with the work.
 - **Ask before filing on a public or shared tracker.** Show the user the list you
   intend to create — titles and bodies — and create them after they say go, using
-  whatever approval affordance the host agent has (a question widget, a plan
-  approval, or a plain "reply yes to file these"). A batch of issues is visible to
+  the host's approval affordance — in Claude Code, the `AskUserQuestion` tool;
+  in other hosts, a structured question tool from your tool list if one exists,
+  else a plain "reply yes to file these". A batch of issues is visible to
   other people, and a wrong batch is tedious to unpick. In a local sink (`bd`, a
   repo file) just do it and report what you wrote. Running non-interactively with
   no way to ask? File nothing shared — put the fully-drafted items in the PR body
