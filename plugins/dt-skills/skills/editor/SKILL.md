@@ -20,7 +20,7 @@ Pick by what you were handed. All modes start with the voice ladder below.
 |---|---|
 | clean up existing text ("de-slop", "make this sound like me", "does this sound AI?") | **De-slop** — the default when given text and no other instruction |
 | write something new | **Draft** — write in the author's voice from the start; a draft that needs de-slopping afterwards was drafted wrong |
-| give editorial feedback ("review", "edit pass", "second pair of eyes") | **Review** — run [references/editorial-review.md](references/editorial-review.md); report findings by severity, change nothing |
+| give editorial feedback ("review", "edit pass", "an editorial review of <file>") | **Review** — findings become an accept/reject checklist; apply only what's accepted (below) |
 | work on the voice itself ("find my voice", "update my profile") | **Voice** — build or refine the profile directly, below |
 
 ## The voice ladder — resolve before writing a word
@@ -29,8 +29,11 @@ Pick by what you were handed. All modes start with the voice ladder below.
    in `AGENTS.md`/`CLAUDE.md`). Wins for that repo's content, including over the
    personal profile — a project may deliberately sound different from its author.
 2. **The personal voice profile**: `~/.claude/editor/voice.md`. Cross-repo,
-   survives every session. If it exists, read it — it is the author's accumulated
-   self, not a suggestion.
+   survives every session, and **highly structured** — read and write it ONLY per
+   the schema, read algorithm, and update algorithm in
+   [references/voice-profile.md](references/voice-profile.md): load the rule
+   sections plus the matching surface, skip the log, and never regenerate the
+   file from memory. It is the author's accumulated self, not a suggestion.
 3. **The author's published writing** — two or three recent pieces from the same
    surface (`content/`, `docs/`, past release notes). Use to fill gaps the profile
    doesn't cover, and as raw material for building one.
@@ -58,6 +61,26 @@ build the profile; it takes ten minutes and pays forever.
    before/after pairs for the significant ones) — the visibility is what feeds
    the learning loop.
 
+## Review mode
+
+"Do an editorial review of <file>" means: findings the author can accept or
+reject one by one — not an essay, and not silent edits.
+
+1. Run the full pass in
+   [references/editorial-review.md](references/editorial-review.md). Each finding
+   is atomic — one problem, the quoted text, the proposed fix — so it can be
+   accepted or rejected on its own.
+2. Present findings as checkable choices, must-fix first. Where the interface
+   supports multi-select questions, use them (batch related findings, keep each
+   option's label short: `§2 "the hidden tax of" — slop`, with the rewrite in the
+   description). Otherwise print a numbered list and ask which to apply. Nits the
+   author would obviously rather skim go in a summary line, not the checklist.
+3. Apply exactly the accepted set to the file. No bonus edits along the way —
+   an unaccepted improvement is a finding for the next round, not a stowaway.
+4. Every rejection is learning-loop input: a rejected voice finding is a voice
+   fact; a rejected clarity finding may reveal a taste rule. Fold them into the
+   profile per the update algorithm.
+
 ## Voice mode
 
 Build or refresh `~/.claude/editor/voice.md`, structured per
@@ -68,7 +91,7 @@ Build or refresh `~/.claude/editor/voice.md`, structured per
   how they open, how they stop, signature moves, self-deprecation, profanity
   level, what they never do. Ask the author to confirm each observation — the
   profile records their judgement, not your inference. Mark anything they haven't
-  confirmed as `(inferred)`.
+  confirmed as `[inferred]`.
 - **From a repo guide**: a good repo voice guide (rung 1) is seed material — copy
   the parts the author says are *them* rather than *the project* into the
   profile, and note the source.
@@ -113,10 +136,12 @@ learned into the profile:
 
 - a rejection is a rule: record what they refused and, if stated, why;
 - a rephrase is gold: record their version next to yours as a before/after pair;
-- an acceptance of something you were unsure about confirms an `(inferred)` entry
+- an acceptance of something you were unsure about confirms an `[inferred]` entry
   — promote it.
 
-Two or three lines per session, dated, in the profile's log section. Ask before
+Write via the contract's update algorithm — re-read the file first, one
+operation per reaction, promote `[inferred]` entries in place, one dated log
+line per session. Ask before
 the first write in a session ("want me to keep updating your voice profile as we
 go?"); after a yes, keep folding in silently and mention it once at the end. If
 they say no, don't ask again that session.
