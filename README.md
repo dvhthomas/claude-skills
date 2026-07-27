@@ -3,7 +3,7 @@
 Personal Claude Code skills, packaged as a marketplace so they install in one
 command and work in both the **Claude Code terminal** and **Claude Code desktop**.
 
-All the skills ship as a single plugin, `dt-skills`. One install, one update, and
+All the skills ship as a single plugin, `bitsbyd-skills`. One install, one update, and
 each skill still only loads when its trigger matches — so an unused skill costs a
 line of description, not context.
 
@@ -18,16 +18,16 @@ Inside any Claude Code session (terminal or desktop), add the marketplace once:
 Then install the plugin:
 
 ```
-/plugin install dt-skills@claude-skills
+/plugin install bitsbyd-skills@claude-skills
 ```
 
 In the desktop app you can also browse and toggle it from **Settings → Plugins**
 after the marketplace has been added. Restart the session and the skills are
-available as `dt-skills:<skill>`.
+available as `bitsbyd-skills:<skill>`.
 
 > Previously installed `architectural-review@claude-skills` or
-> `prove-it@claude-skills`? Those are now skills inside `dt-skills`. Run
-> `/plugin marketplace update claude-skills`, install `dt-skills`, then
+> `prove-it@claude-skills`? Those are now skills inside `bitsbyd-skills`. Run
+> `/plugin marketplace update claude-skills`, install `bitsbyd-skills`, then
 > `/plugin uninstall architectural-review@claude-skills` and
 > `/plugin uninstall prove-it@claude-skills`.
 
@@ -40,7 +40,7 @@ available as `dt-skills:<skill>`.
 ## Uninstall
 
 ```
-/plugin uninstall dt-skills@claude-skills
+/plugin uninstall bitsbyd-skills@claude-skills
 /plugin marketplace remove claude-skills
 ```
 
@@ -61,7 +61,7 @@ portable CI gate that blocks a merge until a commit declares
 Trigger: "capture what we learned", "record this decision", "should this be an
 ADR", before merging anything substantive, after an incident.
 
-[→ skills/compound](plugins/dt-skills/skills/compound)
+[→ skills/compound](plugins/bitsbyd-skills/skills/compound)
 
 ### pattern-sweep
 
@@ -76,7 +76,7 @@ chat. Ships the issue and PR templates that make the sweep a required field.
 Trigger: "fix this bug", "is this happening anywhere else", "we fixed this
 already", "converge these variants", before closing anything.
 
-[→ skills/pattern-sweep](plugins/dt-skills/skills/pattern-sweep)
+[→ skills/pattern-sweep](plugins/bitsbyd-skills/skills/pattern-sweep)
 
 ### editor
 
@@ -93,7 +93,7 @@ that repo's content.
 Trigger: "de-slop this", "make this sound like me", "find my voice", "does this
 sound AI-generated", "write a post about", or before publishing prose you drafted.
 
-[→ skills/editor](plugins/dt-skills/skills/editor)
+[→ skills/editor](plugins/bitsbyd-skills/skills/editor)
 
 ### architectural-review
 
@@ -104,7 +104,7 @@ with each claim tied back to specific code that was read or traced.
 Trigger: "review this codebase", "what should we refactor", "is this code aging
 well", or any design review broader than a single PR.
 
-[→ skills/architectural-review](plugins/dt-skills/skills/architectural-review)
+[→ skills/architectural-review](plugins/bitsbyd-skills/skills/architectural-review)
 
 ### prove-it
 
@@ -117,14 +117,14 @@ proves the human experience.
 Trigger: "prove to me that this is working", "show me it works", "demo this end to
 end", or proactively after finishing significant UI work.
 
-[→ skills/prove-it](plugins/dt-skills/skills/prove-it)
+[→ skills/prove-it](plugins/bitsbyd-skills/skills/prove-it)
 
 ## Repo layout
 
 ```
 claude-skills/
 ├── .claude-plugin/marketplace.json     # the marketplace manifest
-└── plugins/dt-skills/
+└── plugins/bitsbyd-skills/
     ├── .claude-plugin/plugin.json
     └── skills/
         ├── architectural-review/       # SKILL.md + references/
@@ -136,7 +136,7 @@ claude-skills/
 
 ## Adding a new skill
 
-1. Put it at `plugins/dt-skills/skills/<skill-name>/SKILL.md`, with any supporting
+1. Put it at `plugins/bitsbyd-skills/skills/<skill-name>/SKILL.md`, with any supporting
    `references/`, `templates/`, or `scripts/` alongside it.
 2. Write the front-matter `description:` as a list of triggers — it is the only
    part loaded into every session, and it is what decides whether the skill ever

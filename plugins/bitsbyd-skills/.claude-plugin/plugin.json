@@ -1,12 +1,12 @@
 {
-  "name": "dt-skills",
+  "name": "bitsbyd-skills",
   "version": "0.2.0",
   "description": "Working skills for any project: compounding records, pattern sweeps, editing, architectural review, and human-pace UI proof.",
   "author": {
-    "name": "dvhthomas",
-    "url": "https://github.com/dvhthomas"
+    "name": "Dylan Thomas",
+    "url": "https://bitsby.me"
   },
-  "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/dt-skills",
+  "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/bitsbyd-skills",
   "repository": "https://github.com/dvhthomas/claude-skills",
   "license": "MIT"
 }
