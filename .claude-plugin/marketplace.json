@@ -1,33 +1,22 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "claude-skills",
-  "description": "Personal Claude Code skills by dvhthomas — install individually via /plugin install <name>@claude-skills.",
+  "description": "Personal Claude Code skills by Dylan Thomas (BitsByD) — one plugin, installed with /plugin install bitsbyd-skills@claude-skills.",
   "owner": {
-    "name": "dvhthomas",
-    "url": "https://github.com/dvhthomas"
+    "name": "Dylan Thomas",
+    "url": "https://bitsby.me"
   },
   "plugins": [
     {
-      "name": "architectural-review",
-      "description": "Evidence-grounded architectural review of a codebase — produces a confidence-calibrated assessment of readability, maintainability, and quality, backed by traced evidence rather than ad-hoc opinions.",
+      "name": "bitsbyd-skills",
+      "description": "Working skills for any project: compound (record decisions and findings where they will actually be found), pattern-sweep (fix the pattern, not the instance), editorial (de-slop writing and keep the author's voice), architectural-review (evidence-grounded code health assessment), and prove-it (drive a UI at human pace and produce a visual evidence site).",
       "author": {
-        "name": "dvhthomas",
-        "url": "https://github.com/dvhthomas"
+        "name": "Dylan Thomas",
+        "url": "https://bitsby.me"
       },
       "category": "development",
-      "source": "./plugins/architectural-review",
-      "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/architectural-review"
-    },
-    {
-      "name": "prove-it",
-      "description": "Prove an interactive UI works by driving it at human pace through a real environment and producing a self-contained visual evidence site for human review.",
-      "author": {
-        "name": "dvhthomas",
-        "url": "https://github.com/dvhthomas"
-      },
-      "category": "development",
-      "source": "./plugins/prove-it",
-      "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/prove-it"
+      "source": "./plugins/bitsbyd-skills",
+      "homepage": "https://github.com/dvhthomas/claude-skills/tree/main/plugins/bitsbyd-skills"
     }
   ]
 }
