@@ -21,6 +21,9 @@ violations make writing unusable regardless of voice.
 - Open with "In this article, we'll explore…" or "Let's dive in!" or any variation.
 - Use these words: leverage, harness, unlock, empower, streamline, elevate, delve,
   foster, robust, seamless, cutting-edge, game-changer.
+- Use "load-bearing" as a metaphor for important ("the load-bearing decision",
+  "a load-bearing comment"). Say what the thing does or what breaks without it:
+  "the decision the other three depend on."
 - Write an "In conclusion" section.
 - Pad with filler.
 - Use passive corporate voice. "It was determined that…" — no. "I figured out
@@ -52,6 +55,11 @@ These read as obviously AI-generated. Do not use them.
   single night."
 - `"The design lesson:"` / `"The key insight:"` — labels as transitions. Weave it
   in, don't label it.
+- `"Two honest bumps along the way"` / `"a few hiccups"` / `"one small wrinkle"` —
+  cutesy minimizing of failures in a status report. Name the failure and the fix
+  plainly: "The chromium run failed because X; fixed by Y." Grading your own
+  candor ("honest", "to be fair", "frankly") is the same tell — honesty is
+  demonstrated by the content, never claimed by an adverb.
 
 ## Hard rules — not overridable by any voice
 
